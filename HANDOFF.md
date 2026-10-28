@@ -8,7 +8,7 @@
 | Live site | https://uc-urbanism.netlify.app — Netlify site `uc-urbanism`, auto-deploys from `main` via GitHub webhook |
 | Live version | **v1.6.2** (`04b2157`, merge of PR #5, deployed and checked 2026-10-20: one-hop `/join` and `/events` redirects, Join pill glides on Connect without a reload). Same day: v1.6.1 = PR #4 (`04974f3`), v1.6.0 = PR #3 (`00d3e98`). |
 | Tags | Annotated, all pushed: `v1.6.2` (`04b2157`), `v1.6.1` (`04974f3`), `v1.6.0` (`00d3e98`), `v1.5.1`, `v1.5.0` (`31e04b5`), `v1.0.0` (`5889917`). `package.json` matches the latest tag. Per-version changes: `CHANGELOG.md`. |
-| In progress | **v1.7.0, host-agnostic build**, on branch `claude/host-agnostic-build` (pushed, no PR, not merged, not tagged). `main` and the live site are still v1.6.2. See the v1.7 section below. |
+| In progress | **v1.7.0, host-agnostic build**, on branch `claude/v1.7.0-host-agnostic` (pushed, no PR, not merged, not tagged). `main` and the live site are v1.6.2 content. See the v1.7 section below. History: PR #8 (`claude/host-agnostic-build`) was merged on 2026-10-28 (`103c853`) and reverted the same day at the user's request (`5a64209`). That old branch is now part of `main`'s history, so merging it again does nothing: merge `claude/v1.7.0-host-agnostic`, which re-applies the change on top of the revert. |
 | Push policy | Pushing `main` deploys to the live site. The user decides when: push only when asked in that session. Other branches don't deploy (Netlify builds `main` only). |
 | Left running | Nothing. The v1.7 session stopped its preview, Cloudflare-emulator, dev and CMS servers. Two Netlify *draft* deploys from that session remain (`host-agnostic-check--uc-urbanism.netlify.app`, `host-agnostic-check2--…`); they are not production and can be deleted in Netlify → Deploys. |
 
@@ -35,7 +35,7 @@ npm run build && npm test
   The v1.6 work was done in `.claude/worktrees/22x6-pixel-art-9777fd` (untracked launch config
   `uc-urbanism-connect-join`, port 4341); its branches (`claude/connect-join-page-redesign-4d8807`,
   `claude/fix-anchor-landing`, `claude/trailing-slash-links`) are merged and can be deleted.
-  The v1.7 work was done in `.claude/worktrees/website-hosting-alternatives-4b1fa7` on `claude/host-agnostic-build`,
+  The v1.7 work was done in `.claude/worktrees/website-hosting-alternatives-4b1fa7` on `claude/host-agnostic-build` (now `claude/v1.7.0-host-agnostic`),
   with an untracked launch config holding `uc-urbanism-host-preview` (`npm run preview`, port 4351),
   `uc-urbanism-host-cloudflare` (`npx wrangler@4 pages dev dist`, port 8788), `uc-urbanism-host-dev` (port 4352) and
   `uc-urbanism-host-cms` (`npm run cms`, port 8081).
@@ -70,7 +70,7 @@ club-owned Google Form: paste its link into CMS → Pages → Connect → Join s
 `pages/connect.yml`) and the "Join the mailing list" pill opens it. **Until then the pill deliberately goes to the 404
 page** (user's request, as a placeholder) and the page points people to the GroupMe.
 
-## v1.7 — host-agnostic build (branch `claude/host-agnostic-build`, not merged)
+## v1.7 — host-agnostic build (branch `claude/v1.7.0-host-agnostic`, not merged)
 
 `dist/` no longer needs Netlify. Hosting setup per host is in the README (Hosting). Implementation notes:
 
@@ -205,5 +205,5 @@ and then split back out to its own page at the user's request. Full list in `CHA
 - **2026-10-06** — v1.5.0 / v1.5.1 (see above and `CHANGELOG.md`).
 - **2026-10-20** — v1.6.0: Join merged into Connect below the QR codes, doubled QR text links removed, spacing and
   type normalized; v1.6.1 fixes cross-page `#section` links; v1.6.2 makes internal links end in a slash (see above).
-- **2026-10-28** — v1.7.0 on `claude/host-agnostic-build` (not merged): host-agnostic build with settings for
-  Netlify, Cloudflare Pages, Vercel and GitHub Pages (see above).
+- **2026-10-28** — v1.7.0 host-agnostic build, with settings for Netlify, Cloudflare Pages, Vercel and GitHub Pages
+  (see above). Merged as PR #8, then reverted on `main` the same day; now waiting on `claude/v1.7.0-host-agnostic`.
