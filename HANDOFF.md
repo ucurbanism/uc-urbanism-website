@@ -1,16 +1,17 @@
-# Handoff — UC Urbanism website (updated 2026-10-28, v1.7 host-agnostic branch)
+# Handoff — UC Urbanism website (updated 2026-11-16, v1.7 host-agnostic branch)
 
 ## Where things stand
 
 | | State |
 | --- | --- |
-| Repo | `~/Claude Code Stuff/uc-urbanism-website` → GitHub **mjs06-git/uc-urbanism-website** (private). Formerly `ActuallyNotAPerson/uc-urbanism-website`: the account was renamed by 2026-10-28. GitHub redirects the old name only until someone claims it, so use the new one everywhere (git remote, Netlify and the CMS config already do). |
+| Repo | GitHub **mjs06-git/uc-urbanism-website** (public; code under MIT, club content reserved: see `LICENSE` and `LICENSE-CONTENT.md`). Who needs which access: README, "Taking over the site". Formerly `ActuallyNotAPerson/uc-urbanism-website`: the account was renamed by 2026-10-28. GitHub redirects the old name only until someone claims it, so use the new one everywhere (git remote, Netlify and the CMS config already do). |
 | Live site | https://uc-urbanism.netlify.app — Netlify site `uc-urbanism`, auto-deploys from `main` via GitHub webhook |
-| Live version | **v1.6.2** (`04b2157`, merge of PR #5, deployed and checked 2026-10-20: one-hop `/join` and `/events` redirects, Join pill glides on Connect without a reload). Same day: v1.6.1 = PR #4 (`04974f3`), v1.6.0 = PR #3 (`00d3e98`). |
-| Tags | Annotated, all pushed: `v1.6.2` (`04b2157`), `v1.6.1` (`04974f3`), `v1.6.0` (`00d3e98`), `v1.5.1`, `v1.5.0` (`31e04b5`), `v1.0.0` (`5889917`). `package.json` matches the latest tag. Per-version changes: `CHANGELOG.md`. |
-| In progress | **v1.7.0, host-agnostic build**, on branch `claude/v1.7.0-host-agnostic` (pushed, no PR, not merged, not tagged). `main` and the live site are v1.6.2 content. See the v1.7 section below. History: PR #8 (`claude/host-agnostic-build`) was merged on 2026-10-28 (`103c853`) and reverted the same day at the user's request (`5a64209`). That old branch is now part of `main`'s history, so merging it again does nothing: merge `claude/v1.7.0-host-agnostic`, which re-applies the change on top of the revert. |
+| Live version | **v1.6.2** (merge of PR #5, deployed and checked 2026-10-20: one-hop `/join` and `/events` redirects, Join pill glides on Connect without a reload). Same day: v1.6.1 = PR #4, v1.6.0 = PR #3. |
+| Tags | Annotated, all pushed: `v1.6.2`, `v1.6.1`, `v1.6.0`, `v1.5.1`, `v1.5.0`, `v1.0.0`. `package.json` matches the latest tag. Per-version changes: `CHANGELOG.md`. |
+| In progress | **v1.7.0, host-agnostic build**, on this branch, `claude/v1.7.0-host-agnostic`: one commit on top of `main`, not merged, not tagged. It was merged once in the original repository (PR #8) and reverted. `main` and the live site are still v1.6.2. See the v1.7 section below. |
 | Push policy | Pushing `main` deploys to the live site. The user decides when: push only when asked in that session. Other branches don't deploy (Netlify builds `main` only). |
-| Left running | Nothing. The v1.7 session stopped its preview, Cloudflare-emulator, dev and CMS servers. Two Netlify *draft* deploys from that session remain (`host-agnostic-check--uc-urbanism.netlify.app`, `host-agnostic-check2--…`); they are not production and can be deleted in Netlify → Deploys. |
+| History | The repository was recreated on 2026-11-16 with a rewritten history (a personal email address was removed), so commit IDs changed and pull requests restarted at #1. "PR #1" to "PR #8" in these notes and in `CHANGELOG.md` are the pull requests of the original repository, which is not public. The tags are the stable reference. |
+| Left over | Two Netlify *draft* deploys from that session remain (`host-agnostic-check--uc-urbanism.netlify.app`, `host-agnostic-check2--…`); they are not production and can be deleted in Netlify → Deploys. |
 
 `npm run build && npm test` is the check before every push. `scripts/check-fidelity.mjs` verifies that the club's
 text, embeds and links are on the right pages, that the retired pages (`/events`, `/join`, `/join/thanks`) are built
@@ -28,17 +29,8 @@ npm run cms      # local CMS backend; then open http://localhost:4321/admin/inde
 npm run build && npm test
 ```
 
-- Claude preview config for the main checkout lives in the *parent* folder: `~/Claude Code Stuff/.claude/launch.json`,
-  name `uc-urbanism` (runs `npm --prefix uc-urbanism-website run dev` on port 4321). The repo has no `.claude/`.
-  The v1.5 work was done in a worktree (`.claude/worktrees/review-pdf-handwritten-changes-21947e`) with its own
-  untracked launch config `uc-urbanism-v1.5` on port 4331; that branch is merged and can be deleted.
-  The v1.6 work was done in `.claude/worktrees/22x6-pixel-art-9777fd` (untracked launch config
-  `uc-urbanism-connect-join`, port 4341); its branches (`claude/connect-join-page-redesign-4d8807`,
-  `claude/fix-anchor-landing`, `claude/trailing-slash-links`) are merged and can be deleted.
-  The v1.7 work was done in `.claude/worktrees/website-hosting-alternatives-4b1fa7` on `claude/host-agnostic-build` (now `claude/v1.7.0-host-agnostic`),
-  with an untracked launch config holding `uc-urbanism-host-preview` (`npm run preview`, port 4351),
-  `uc-urbanism-host-cloudflare` (`npx wrangler@4 pages dev dist`, port 8788), `uc-urbanism-host-dev` (port 4352) and
-  `uc-urbanism-host-cms` (`npm run cms`, port 8081).
+- Claude Code: shared permissions are in `.claude/settings.json` (build, test and dev commands run without a prompt;
+  `git push` always asks, because pushing `main` deploys).
 - Local CMS: the Astro dev server 404s on `/admin/`, so use `/admin/index.html`. Open entries by clicking through from
   a collection list; deep-linking straight to an entry URL can fail before the CMS has loaded.
 - Changing a content-collection schema (`src/content.config.ts`) needs a dev-server restart; otherwise new image
@@ -117,7 +109,7 @@ pill goes to `/connect/#join`. Full list in `CHANGELOG.md`. Implementation notes
 
 ## v1.5 — board markup round (live)
 
-Source: `~/Downloads/Changes 2-1.pdf`, a hand-marked printout of the 2026-09-02 site (HS/LS/SS = heading/line/section
+Source: a hand-marked printout of the 2026-09-02 site (HS/LS/SS = heading/line/section
 spacing; Note 1 = images full width; Note 2 = merge Events + Join into Connect). Events was merged; Join was merged
 and then split back out to its own page at the user's request. Full list in `CHANGELOG.md`. Implementation notes:
 
@@ -181,17 +173,16 @@ and then split back out to its own page at the user's request. Full list in `CHA
 
 ## Tooling notes
 
-- Netlify CLI is installed and logged in as the site owner; the main checkout is linked to site
-  `<site id>`. `netlify api listSiteDeploys --data '{"site_id":"…"}'` shows deploy state;
-  `netlify api listSiteForms` confirmed no forms are registered. A non-production check of a local build:
+- With the Netlify CLI logged in as the site owner and the checkout linked (`netlify link`),
+  `netlify api listSiteDeploys --data '{"site_id":"…"}'` shows deploy state; `netlify api listSiteForms` confirmed no
+  forms are registered. A non-production check of a local build:
   `netlify deploy --no-build --dir dist --site <id> --alias <name>` (no `--prod`) gives `https://<name>--uc-urbanism.netlify.app`.
 - Cloudflare's behaviour can be checked locally with `npx --yes wrangler@4 pages dev dist` (no account needed; its log
   lists invalid `_redirects` rules).
-- `gh` is authenticated as mjs06-git (formerly ActuallyNotAPerson). The repo has no CI checks; Netlify is the only build
-  (the GitHub Pages workflow runs only by hand).
+- The repo has no CI checks; Netlify is the only build (the GitHub Pages workflow runs only by hand).
 - `sharp` (an Astro dependency in `node_modules`) does all one-off image work (logo inversion, wordmark crop,
   transparent affiliate logos, PNG→JPEG); no extra image tooling is installed.
-- Original headshot PNGs are in `~/Downloads/*_website_pic.png`; the repo copies are the source of truth now.
+- The headshots in the repo are the source of truth; the original PNGs are not kept anywhere shared.
 
 ## History
 
@@ -205,5 +196,5 @@ and then split back out to its own page at the user's request. Full list in `CHA
 - **2026-10-06** — v1.5.0 / v1.5.1 (see above and `CHANGELOG.md`).
 - **2026-10-20** — v1.6.0: Join merged into Connect below the QR codes, doubled QR text links removed, spacing and
   type normalized; v1.6.1 fixes cross-page `#section` links; v1.6.2 makes internal links end in a slash (see above).
-- **2026-10-28** — v1.7.0 host-agnostic build, with settings for Netlify, Cloudflare Pages, Vercel and GitHub Pages
-  (see above). Merged as PR #8, then reverted on `main` the same day; now waiting on `claude/v1.7.0-host-agnostic`.
+- **2026-10-28** — v1.7.0 on `claude/v1.7.0-host-agnostic` (not merged): host-agnostic build with settings for
+  Netlify, Cloudflare Pages, Vercel and GitHub Pages (see above).

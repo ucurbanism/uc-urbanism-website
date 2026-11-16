@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.0 — 2026-10-28
+## 1.7.0 — not released (branch `claude/v1.7.0-host-agnostic`)
 
 The build no longer depends on Netlify: `dist/` runs on any static host, and Netlify, Cloudflare Pages, Vercel and
 GitHub Pages each have ready-made settings. Nothing visible on the site changes.
@@ -19,6 +19,16 @@ GitHub Pages each have ready-made settings. Nothing visible on the site changes.
 - `npm test` now checks that the old addresses forward to the right sections, that `_headers` and `_redirects` reach
   `dist/`, and that `robots.txt` and the canonical links use the same site address.
 - README: new Hosting section (per-host setup, how redirects behave on each, a moving-hosts checklist).
+
+## Unreleased — repository made ready for public release (2026-11-16)
+
+No change to the site itself.
+
+- Added a license: MIT for the code (`LICENSE`); the club's text, logos and photos stay reserved (`LICENSE-CONTENT.md`).
+- README rewritten, with a "Taking over the site" section: who needs which access, and a handover checklist.
+- `HANDOFF.md` no longer carries personal account details or local paths.
+- Shared Claude Code permissions (`.claude/settings.json`); `.env` files are git-ignored.
+- Build-tool security updates within the current major versions (`npm audit fix`).
 
 ## 1.6.2 — 2026-10-20
 
