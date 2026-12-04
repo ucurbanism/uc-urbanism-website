@@ -1,7 +1,6 @@
 :root {
   --bg: #ffffff;
   --fg: #007ea3;
-  --oval: var(--oval-light);
 
   /* Body copy reads in a deep blue-black so the club blue is free to mean
      "this is a heading / link / action" instead of meaning "this is text". */
@@ -37,7 +36,6 @@ html.night {
   /* Night mode headings and links use solid white (the old Geocities stroke-on-blue
      was a 1:1 contrast failure). --ink-muted keeps >= 4.5:1 WCAG AA contrast on #007ea3. */
   --fg: #ffffff;
-  --oval: var(--oval-dark);
   --ink: #ffffff;
   --ink-muted: #fafdfe;
 }
@@ -373,7 +371,7 @@ html.night .logo-night {
   transform: translate(-50%, -50%);
   z-index: -1;
   pointer-events: none;
-  background-image: var(--oval);
+  background-image: var(--oval-light);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -381,6 +379,10 @@ html.night .logo-night {
   /* Feather the flattened WebP's outer rectangle so YCbCr rounding never shows a seam at night. */
   -webkit-mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
   mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
+}
+
+html.night .hero-bg {
+  background-image: var(--oval-dark);
 }
 
 /* ---------- Content blocks ---------- */
