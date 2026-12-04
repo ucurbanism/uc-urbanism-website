@@ -188,7 +188,7 @@ img {
 }
 
 /* Day/night logo pairs (nav wordmark, home hero logo, affiliate logos with a night variant). */
-.logo-night,
+html:not(.night) .logo-night,
 html.night .logo-day {
   display: none;
 }
@@ -734,7 +734,7 @@ html.night .logo-row .logo-mono {
 
   .skip-link,
   .hero-bg,
-  .logo-night,
+  html:not(.night) .logo-night,
   html.night .logo-night {
     display: none;
   }
