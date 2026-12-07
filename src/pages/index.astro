@@ -17,11 +17,13 @@ const page = (await getEntry('pages', 'about'))!.data;
 const site = (await getEntry('settings', 'site'))!.data;
 const connect = (await getEntry('pages', 'connect'))!.data;
 
-// Flatten the street-network oval onto the exact day/night body background colors:
-// drops WebP's lossless alpha plane (~457 KB -> ~40 KB) while improving visual quality.
-const [ovalLight, ovalDark] = await Promise.all([
-  getImage({ src: ovalLightSrc, width: 1200, format: 'webp', quality: 60, background: '#ffffff' }),
-  getImage({ src: ovalDarkSrc, width: 1200, format: 'webp', quality: 60, background: '#007ea3' }),
+// Flatten the street-network oval onto the exact day/night body background colors
+// at 1x (1200px) and 2x (2400px) so fine street lines stay crisp on Retina screens.
+const [ovalLight1x, ovalLight2x, ovalDark1x, ovalDark2x] = await Promise.all([
+  getImage({ src: ovalLightSrc, width: 1200, format: 'webp', quality: 85, background: '#ffffff' }),
+  getImage({ src: ovalLightSrc, width: 2400, format: 'webp', quality: 85, background: '#ffffff' }),
+  getImage({ src: ovalDarkSrc, width: 1200, format: 'webp', quality: 85, background: '#007ea3' }),
+  getImage({ src: ovalDarkSrc, width: 2400, format: 'webp', quality: 85, background: '#007ea3' }),
 ]);
 
 // One card per person: someone holding several roles is listed once with all of them.
@@ -92,7 +94,11 @@ const affiliateImageProps = (src: ImageMetadata) =>
     </header>
 
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true" style={`--oval-light: url(${ovalLight.src}); --oval-dark: url(${ovalDark.src});`}></div>
+      <div
+        class="hero-bg"
+        aria-hidden="true"
+        style={`--oval-light-1x: url(${ovalLight1x.src}); --oval-light-2x: url(${ovalLight2x.src}); --oval-dark-1x: url(${ovalDark1x.src}); --oval-dark-2x: url(${ovalDark2x.src});`}
+      ></div>
       <div class="image">
         <p><Image src={groupPhoto} alt={page.group_photo_alt ?? ''} {...fullImageProps(groupPhoto)} loading="lazy" /></p>
       </div>

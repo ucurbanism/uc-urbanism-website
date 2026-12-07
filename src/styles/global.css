@@ -371,7 +371,8 @@ html.night .logo-night {
   transform: translate(-50%, -50%);
   z-index: -1;
   pointer-events: none;
-  background-image: var(--oval-light);
+  background-image: var(--oval-light-1x);
+  background-image: image-set(var(--oval-light-1x) 1x, var(--oval-light-2x) 2x);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -382,7 +383,8 @@ html.night .logo-night {
 }
 
 html.night .hero-bg {
-  background-image: var(--oval-dark);
+  background-image: var(--oval-dark-1x);
+  background-image: image-set(var(--oval-dark-1x) 1x, var(--oval-dark-2x) 2x);
 }
 
 /* ---------- Content blocks ---------- */
